@@ -1,8 +1,8 @@
 # Projet Modelling and System Analysis
 
 
-#    Rendu :  manim -pqm "Projet Modelling animation Manim.py" Systeme
-
+#    Rendu moyen :  manim -pqm "Projet Modelling animation Manim.py" Systeme
+#    Rendu low :  manim -pql "Projet Modelling animation Manim.py" Systeme
 
 
 # Import de librairies
@@ -17,20 +17,20 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 5
+duréeSimulation = 10
 
 # Conditions initiales 
-theta = -2.915532455310049
-psi = 0.28781892806438886
+theta = -1
+psi = 0.8
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
 # Choix des valeurs de paramètres adimensionnels
 gamma = 1
-mu = 1.5
+mu = 1
 xi = 0.5
 lambdA = 0.5
-nu = 1
+nu = 0
 sigma = 0.5
 alpha = 0.5
 delta = 1
@@ -84,55 +84,6 @@ y2_sol = solution.y[1]
 y3_sol = solution.y[2]
 y4_sol = solution.y[3]
 
-
-
-# ---------------- ENERGIE ---------------------------------
-
-# Calcul de la norme ||r||
-
-norm_r = np.sqrt(y3_sol**2 + xi**2 + alpha**2 - 2 * xi * y3_sol * np.sin(y1_sol) - 2 * xi * alpha * np.cos(y1_sol))
-
-
-# Energie cinétique 
-
-Ek = (gamma**2 / sigma) * (y4_sol**2) + (xi / (delta * eta)) * (y2_sol**2)
-
-# Energie potentiel 
-
-Ep = (4 * pi**2 * gamma**2 * (1 - y3_sol - lambdA)**2) / (mu**2 * sigma) + (4 * pi**2 * (norm_r - sigma)**2) / sigma - (8 * pi**2 * xi * np.cos(y1_sol)) / (delta * eta) - (8 * pi**2 * gamma**2 * xi * alpha) / (eta * sigma)
-Ep_rel = Ep - Ep[0]
-
-# Energie totale
-
-E_totale = Ek + Ep_rel
-
-
-# Graphique : theta et psi en fonction de thau
-plt.figure(1, figsize=(7, 5))
-
-plt.plot(temps, y1_sol, label=r"$\theta(\tau)$", color="tab:blue")
-plt.plot(temps, y3_sol, label=r"$\psi(\tau)$", color="tab:orange")
-
-plt.xlabel(r"$\tau$")
-plt.ylabel("Valeurs de " + r"$\theta$" + " et " + r"$\psi$")
-plt.title(r"Évolution de $\theta$ et $\psi$ en fonction de $\tau$")
-plt.legend(loc="upper left")
-plt.tight_layout()
-plt.savefig("resultats_simulation.png"); 
-
-# Graphique : énergie en fonction de thau 
-
-plt.figure(2, figsize=(7, 5))
-plt.plot(temps, E_totale, label="Énergie Totale", color="black")
-plt.plot(temps, Ek, label="Énergie cinétique", color="tab:red")
-plt.plot(temps, Ep_rel, label="Énergie potentielle", color="tab:green")
-plt.xlabel(r"$\tau$")
-plt.ylabel("Énergie")
-plt.legend()
-plt.tight_layout()
-plt.savefig("resultats_energie.png")
-
-#plt.show()   
 
 # ---------------------------------------------------------------------------------------------------------------------------
 

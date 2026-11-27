@@ -15,8 +15,8 @@ précision_absolue = 1e-8
 duréeSimulation = 30
 
 # Conditions initiales 
-theta = -2.915532455310049
-psi = 0.28781892806438886
+theta = -1
+psi = 0.6
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
@@ -25,7 +25,7 @@ gamma = 1
 mu = 1
 xi = 0.5
 lambdA = 0.5
-nu = 1
+nu = 0
 sigma = 0.5
 alpha = 0.5
 delta = 1
@@ -109,17 +109,23 @@ def equations(variables) :
 
     theta_0, psi_0 = variables 
 
-    eq1 = 4*pi**2 *(delta * eta / sigma) * fonction_epsilon(sigma, psi_0, xi, alpha, theta_0)*(psi_0 * np.cos(theta_0) - alpha * np.sin(psi_0)) - 4 * pi**2 * np.sin(theta_0)
+    eq1 = 4*pi**2 *(delta * eta / sigma) * fonction_epsilon(sigma, psi_0, xi, alpha, theta_0)*(psi_0 * np.cos(theta_0) - alpha * np.sin(theta_0)) - 4 * pi**2 * np.sin(theta_0)
     eq2 = 1 / (mu**2) * 4 * pi**2 * (1 - psi_0 - lambdA) - 1 / (gamma**2) * fonction_epsilon(sigma, psi_0, xi, alpha, theta_0) * 4 * pi**2 * (psi_0 - xi * np.sin(theta_0))
 
     return [eq1, eq2]
 
 
-valeurs_initial = [-2.9155324553100486, 0.28781892806438886]         # theta* et Psi* 
+valeurs_initial = [-2, 0]         # theta* et Psi* 
 
-solution = fsolve(equations, valeurs_initial)
+solution_eq, info, ier, msg = fsolve(
+    equations, valeurs_initial,
+    xtol=1e-12,
+    full_output=True
+)
 
-print(f"Psi*  = {solution[1]} et theta* = {solution[0]}")
+print("Message :", msg)
+print("Résidu :", equations(solution_eq))
+print(f"theta* = {solution_eq[0]}, psi* = {solution_eq[1]}")
 
 
 
@@ -151,6 +157,49 @@ plt.ylabel("Énergie")
 plt.legend()
 plt.tight_layout()
 plt.savefig("resultats_energie.png")
+
+
+# Graphique : portraits de phase 
+
+fig3, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+
+# Portrait de phase de theta
+ax1.plot(y1_sol, y2_sol, color="tab:blue", lw=0.8)
+ax1.plot(y1_sol[0], y2_sol[0], "go", label="départ")
+ax1.plot(y1_sol[-1], y2_sol[-1], "rs", label="arrivée")
+ax1.set_xlabel(r"$\theta$")
+ax1.set_ylabel(r"$d\theta/d\tau$")
+ax1.set_title(r"Portrait de phase de $\theta$")
+ax1.grid(alpha=0.3)
+ax1.legend()
+
+# Portrait de phase de psi
+ax2.plot(y3_sol, y4_sol, color="tab:orange", lw=0.8)
+ax2.plot(y3_sol[0], y4_sol[0], "go", label="départ")
+ax2.plot(y3_sol[-1], y4_sol[-1], "rs", label="arrivée")
+ax2.set_xlabel(r"$\psi$")
+ax2.set_ylabel(r"$d\psi/d\tau$")
+ax2.set_title(r"Portrait de phase de $\psi$")
+ax2.grid(alpha=0.3)
+ax2.legend()
+
+plt.tight_layout()
+plt.savefig("portraits_de_phase.png")
+
+
+# Graphique : trajectoire dans le plan (theta, psi) 
+
+plt.figure(figsize=(7, 5))
+plt.plot(y1_sol, y3_sol, color="tab:purple", lw=0.8, label="trajectoire")
+plt.plot(y1_sol[0], y3_sol[0], "go", label="départ")
+plt.plot(y1_sol[-1], y3_sol[-1], "rs", label="arrivée")
+plt.xlabel(r"$\theta$")
+plt.ylabel(r"$\psi$")
+plt.title(r"Trajectoire dans le plan $(\theta,\psi)$")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.tight_layout()
+plt.savefig("trajectoire_theta_psi.png")
 
 plt.show()   
 
