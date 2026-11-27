@@ -21,14 +21,14 @@ vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
 # Choix des valeurs de paramètres adimensionnels
-gamma = 1
+gamma = 1000000
 mu = 1
 xi = 0.5
 lambdA = 0.5
 nu = 0
 sigma = 0.5
 alpha = 0.5
-delta = 1
+delta = 0.000001
 eta = 0.5
 pi = np.pi
 

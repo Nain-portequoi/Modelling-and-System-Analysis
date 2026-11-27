@@ -79,10 +79,10 @@ def equilibre(p, guess):
 
 
 cas = {
-    "Cas 1 : sans frottement, k2 inactif": parametres_cas(False, 0.5, 0.0),
-    "Cas 2 : avec frottement, k2 inactif": parametres_cas(False, 0.5, nu_frot),
-    "Cas 3 : avec frottement, a = 0":      parametres_cas(True, 0.0, nu_frot),
-    "Cas 4 : avec frottement, a = L":      parametres_cas(True, 1.0, nu_frot),
+    "Case 1: no friction, inactive spring 2 (k2 = 0)": parametres_cas(False, 0.5, 0.0),
+    "Case 2: with friction, inactive spring 2 (k2 = 0)": parametres_cas(False, 0.5, nu_frot),
+    "Case 3: with friction, spring 2 attached at the pivot (a = 0)":      parametres_cas(True, 0.0, nu_frot),
+    "Case 4: with friction, spring 2 attached to mass m (a = L)":      parametres_cas(True, 1.0, nu_frot),
 }
 
 for i, (nom, p) in enumerate(cas.items(), start=1):
@@ -110,30 +110,30 @@ for i, (nom, p) in enumerate(cas.items(), start=1):
     ax[0, 0].plot(t, sol.y[2], label=r"$\psi(\tau)$")
     ax[0, 0].axhline(eq[0], color="tab:blue", ls=":", lw=1)
     ax[0, 0].axhline(eq[1], color="tab:orange", ls=":", lw=1)
-    ax[0, 0].set_xlabel(r"$\tau$"); ax[0, 0].set_title("Évolution temporelle")
+    ax[0, 0].set_xlabel(r"$\tau$"); ax[0, 0].set_title("Time evolution")
     ax[0, 0].legend(loc="upper right"); ax[0, 0].grid(alpha=0.3)
 
-    ax[0, 1].plot(t, Etot, "k", label="Totale")
-    ax[0, 1].plot(t, Ep, label="Pendule (m)")
-    ax[0, 1].plot(t, EM, label="Masse M + ressort 1")
-    ax[0, 1].plot(t, E2, label="Ressort 2")
+    ax[0, 1].plot(t, Etot, "k", label="Total")
+    ax[0, 1].plot(t, Ep, label="Pendulum (m)")
+    ax[0, 1].plot(t, EM, label="Mass M + spring 1")
+    ax[0, 1].plot(t, E2, label="Spring 2")
     ax[0, 1].set_xlabel(r"$\tau$"); ax[0, 1].set_ylabel(r"$E\,/\,(mgL)$")
-    ax[0, 1].set_title("Énergies"); ax[0, 1].legend(loc="upper right")
+    ax[0, 1].set_title("Energies"); ax[0, 1].legend(loc="center right", framealpha=0.95)
     ax[0, 1].grid(alpha=0.3)
 
     ax[1, 0].plot(sol.y[0], sol.y[1], lw=0.7, label=r"$\theta$")
     ax[1, 0].plot(sol.y[2], sol.y[3], lw=0.7, label=r"$\psi$")
-    ax[1, 0].set_xlabel("position"); ax[1, 0].set_ylabel(r"vitesse ($d/d\tau$)")
-    ax[1, 0].set_title("Portraits de phase"); ax[1, 0].legend()
+    ax[1, 0].set_xlabel("Position"); ax[1, 0].set_ylabel(r"Velocity ($d/d\tau$)")
+    ax[1, 0].set_title("Phase portraits"); ax[1, 0].legend()
     ax[1, 0].grid(alpha=0.3)
 
     ax[1, 1].plot(sol.y[0], sol.y[2], color="tab:purple", lw=0.7)
-    ax[1, 1].plot(*U0[0::2], "go", label="départ")
-    ax[1, 1].plot(sol.y[0][-1], sol.y[2][-1], "rs", label="arrivée")
-    ax[1, 1].plot(*eq, "k*", ms=14, label="équilibre")
+    ax[1, 1].plot(*U0[0::2], "go", label="start")
+    ax[1, 1].plot(sol.y[0][-1], sol.y[2][-1], "rs", label="end")
+    ax[1, 1].plot(*eq, "k*", ms=14, label="equilibrium")
     ax[1, 1].set_xlabel(r"$\theta$"); ax[1, 1].set_ylabel(r"$\psi$")
-    ax[1, 1].set_title(r"Trajectoire dans le plan $(\theta, \psi)$")
-    ax[1, 1].legend(); ax[1, 1].grid(alpha=0.3)
+    ax[1, 1].set_title(r"Trajectory in the $(\theta, \psi)$ plane")
+    ax[1, 1].legend(loc="upper left", bbox_to_anchor=(1.01, 1)); ax[1, 1].grid(alpha=0.3)
 
     fig.tight_layout()
     fig.savefig(f"cas_{i}.png", dpi=120)

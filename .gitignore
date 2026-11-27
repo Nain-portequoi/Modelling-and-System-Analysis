@@ -3,3 +3,4 @@ media/
 __pycache__/
 resultats_energie.png
 resultats_simulation.png
+.DS_Store/
