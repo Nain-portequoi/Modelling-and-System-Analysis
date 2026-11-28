@@ -1,5 +1,7 @@
 # Projet Modelling and System Analysis
 
+# activé venv : source .venv/bin/activate  
+# désactivé venv : deactivate 
 
 #    Rendu moyen :  manim -pqm "Projet Modelling animation Manim.py" Systeme
 #    Rendu low :  manim -pql "Projet Modelling animation Manim.py" Systeme
@@ -17,25 +19,25 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 10
+duréeSimulation = 60
 
 # Conditions initiales 
-theta = -1
-psi = 0.8
+theta = -1              # θ
+psi = 0.8               # ψ
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
 # Choix des valeurs de paramètres adimensionnels
-gamma = 1
-mu = 1
-xi = 0.5
-lambdA = 0.5
-nu = 0
-sigma = 0.5
-alpha = 0.5
-delta = 1
-eta = 0.5
-pi = np.pi
+gamma = 1               # γ
+mu = 1                  # µ
+xi = 1                  # ξ
+lambdA = 0.5            # λ
+nu = 0.5                # ν
+sigma = 0.5             # σ
+alpha = 0.5             # α
+delta = 1               # δ
+eta = 1                 # η
+pi = np.pi              # π
 
 parametres_adim = (gamma, mu, xi, lambdA, nu, sigma, alpha, delta, eta, pi)
 
