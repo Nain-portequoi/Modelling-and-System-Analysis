@@ -19,7 +19,7 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 60
+duréeSimulation = 30
 
 # Conditions initiales 
 theta = -1              # θ
