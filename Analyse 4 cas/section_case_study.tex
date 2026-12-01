@@ -1,0 +1,136 @@
+% =====================================================================
+%  Section 5 - Case study
+%  A placer juste APRES la section 4 (Dimensionless form) et AVANT la
+%  bibliographie. Figures : copier cas_1.png ... cas_4.png (dossier
+%  "Analyse 4 cas") dans le dossier du .tex, ou adapter le chemin.
+%  Packages nécessaires : graphicx, amsmath, booktabs
+% =====================================================================
+
+\section{Case study}
+
+In this section, we use the numerical model to study four particular configurations of the system. The aim is to understand the role of the coupling spring $k_2$ and of the friction acting on mass $M$. In Section~\ref{sec:setup}, we present the simulation settings. Sections~\ref{sec:case1} to \ref{sec:case4} then analyse each case, and Section~\ref{sec:comparison} compares them.
+
+\subsection{Simulation settings}
+\label{sec:setup}
+
+The four cases are:
+\begin{enumerate}
+    \item no friction, spring 2 present but inactive ($k_2 = 0$);
+    \item with friction, spring 2 present but inactive ($k_2 = 0$);
+    \item with friction, spring 2 attached at the pivot ($a = 0$);
+    \item with friction, spring 2 attached to mass $m$ ($a = L$).
+\end{enumerate}
+
+All the simulations use the same initial conditions, $\theta_0 = -1$~rad, $\psi_0 = 0.6$ and zero initial velocities, over a duration of $\tau = 30$. The equations are solved with the RK45 method (\texttt{solve\_ivp}) with tolerances of $10^{-9}$ (relative) and $10^{-11}$ (absolute). The reference values of the dimensionless parameters are given in Table~\ref{tab:param}. Only the parameters linked to the case being studied are changed.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lcccccccc}
+        \toprule
+        & $1/\gamma^2$ & $\mu$ & $\lambda$ & $\sigma$ & $\alpha$ & $\delta$ & $\eta = a/L$ & $\nu$ \\
+        \midrule
+        Case 1 & 0 & 1 & 0.5 & 0.5 & 0.5 & 0 & 0.5 & 0   \\
+        Case 2 & 0 & 1 & 0.5 & 0.5 & 0.5 & 0 & 0.5 & 0.5 \\
+        Case 3 & 1 & 1 & 0.5 & 0.5 & 0.5 & 1 & 0   & 0.5 \\
+        Case 4 & 1 & 1 & 0.5 & 0.5 & 0.5 & 1 & 1   & 0.5 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Dimensionless parameters used for the four cases ($L/D = 1$, so $\xi = \eta$).}
+    \label{tab:param}
+\end{table}
+
+\paragraph{Inactive spring.}
+Setting $k_2 = 0$ means $\delta = 0$ and $\gamma \to \infty$. Since $\gamma$ only appears in the equations as $1/\gamma^2$, we introduced a new variable equal to $1/\gamma^2$ and set it to $0$ for cases 1 and 2.
+
+\paragraph{Energy normalisation.}
+In Section~4.2, the energy was made dimensionless using $k_2 l_2 D$. This scaling is no longer valid when $k_2 = 0$ (division by zero), and it also gives an undefined ratio $\xi/\eta$ when $a = 0$. For this case study, the energy is therefore normalised by $mgL$ instead:
+\begin{equation}
+    \frac{E}{mgL} = \underbrace{\frac{1}{8\pi^2}\left(\frac{d\theta}{d\tau}\right)^2 + (1 - \cos\theta)}_{\text{pendulum}}
+    + \underbrace{\frac{R}{8\pi^2}\left(\frac{d\psi}{d\tau}\right)^2 + \frac{R}{2\mu^2}(1 - \psi - \lambda)^2}_{\text{mass } M \text{ and spring 1}}
+    + \underbrace{\frac{R}{2\gamma^2}\left(\lVert\vec{r}\rVert - \sigma\right)^2}_{\text{spring 2}}
+\end{equation}
+where $R = \dfrac{MD^2}{mL^2} = \dfrac{\gamma^2\delta\eta}{\sigma\xi}$ is the ratio of the inertias of the two bodies. With our reference values, $R = 2$, and this value is kept for all the cases because the masses and the geometry do not change. These simulations were run with a second script (\texttt{analyse\_4\_cas.py}), so that the main code stays unchanged.
+
+\subsection{Case 1: no friction, inactive spring}
+\label{sec:case1}
+
+In this first case, the stiffness of spring 2 is set to zero. The spring is still attached, but it no longer exerts any force on the masses. Friction is also removed ($\nu = 0$). The results are shown in Figure~\ref{fig:case1}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cas_1.png}
+    \caption{Case 1: no friction, inactive spring 2 ($k_2 = 0$).}
+    \label{fig:case1}
+\end{figure}
+
+The time evolution of $\theta$ and $\psi$ shows that the two masses are not coupled: each one oscillates without being affected by the other. Mass $M$ behaves as a simple harmonic oscillator around $\psi^* = 1 - \lambda = 0.5$, with a period of $\tau = \mu = 1$. The pendulum oscillates between $-1$ and $1$~rad with a slightly longer period ($\tau \approx 1.07$). This is because its initial amplitude of 1~rad is outside the small-angle approximation.
+
+The energy plot confirms this. The energy of the pendulum ($1 - \cos(1) \approx 0.46\,mgL$) and the energy of mass $M$ are each conserved separately, and the energy stored in spring 2 is zero. Since the total energy remains constant during the whole simulation, this case also validates our numerical scheme.
+
+The phase portraits are closed curves, which confirms that no energy is dissipated.
+
+\subsection{Case 2: with friction, inactive spring}
+\label{sec:case2}
+
+We now add friction on mass $M$ ($\nu = 0.5$) and keep spring 2 inactive. The results are shown in Figure~\ref{fig:case2}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cas_2.png}
+    \caption{Case 2: with friction, inactive spring 2 ($k_2 = 0$).}
+    \label{fig:case2}
+\end{figure}
+
+As expected, mass $M$ behaves as a damped oscillator. Its amplitude decreases until it reaches its equilibrium position $\psi^* = 0.5$, and its phase portrait becomes a spiral that converges towards this point. The energy of $M$ is fully dissipated.
+
+However, the pendulum keeps oscillating with the same amplitude as in case 1. Its energy stays exactly constant ($\approx 0.46\,mgL$), so the total energy at the end of the simulation is equal to the energy of the pendulum alone. This is because friction only acts on mass $M$: our model does not include any friction at the pivot $O$. Since the two masses are not coupled, the pendulum has no way to lose its energy.
+
+\subsection{Case 3: with friction, spring attached at the pivot ($a = 0$)}
+\label{sec:case3}
+
+In this case, spring 2 is active again ($k_2 \neq 0$), but its attachment point is moved to the pivot $O$ ($a = 0$, so $\xi = \eta = 0$). The results are shown in Figure~\ref{fig:case3}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cas_3.png}
+    \caption{Case 3: with friction, spring 2 attached at the pivot ($a = 0$).}
+    \label{fig:case3}
+\end{figure}
+
+Even though the spring is active, the pendulum behaves exactly as in cases 1 and 2. It oscillates between $-1$ and $1$~rad and its energy stays constant. The reason is that the spring force is applied at the pivot $O$, so its lever arm is zero and it creates no moment on the pendulum. This can also be seen in Equation~(5): the spring term is multiplied by $a$, so it disappears when $a = 0$. The pendulum is therefore a simple pendulum again.
+
+Spring 2 still acts on mass $M$, which is now held by two springs: spring 1 towards the wall and spring 2 towards the pivot. As a result, its equilibrium position moves from $\psi^* = 0.5$ to $\psi^* \approx 0.408$. Moreover, spring 2 is inclined because the pivot is at a height $h$ above the rail, so only part of its force is horizontal. This horizontal component does not depend linearly on $\psi$, so the motion of $M$ is non-linear even though the pendulum plays no role.
+
+This case shows that the coupling between the two masses does not come from the presence of spring 2 alone, but from the lever arm $a$, through which the spring transmits a moment to the pendulum.
+
+\subsection{Case 4: with friction, spring attached to mass $m$ ($a = L$)}
+\label{sec:case4}
+
+Finally, spring 2 is attached to mass $m$ at the end of the pendulum ($a = L$, so $\eta = 1$). This gives the largest possible lever arm, and therefore the strongest coupling. The results are shown in Figure~\ref{fig:case4}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cas_4.png}
+    \caption{Case 4: with friction, spring 2 attached to mass $m$ ($a = L$).}
+    \label{fig:case4}
+\end{figure}
+
+This is the only case where the two masses are coupled, and the behaviour is very different. The energy plot shows that energy is continuously exchanged between the pendulum, mass $M$ and spring 2. Each time energy reaches mass $M$, part of it is dissipated by friction, which is why the total energy decreases in steps (from about $1.36\,mgL$ to $0.02\,mgL$ at $\tau = 30$).
+
+The most important result is that the pendulum is now damped, even though there is no friction at the pivot. Its amplitude drops to about $0.07$~rad at the end of the simulation. The energy of the pendulum is transferred through spring 2 to mass $M$, where it is dissipated. The phase portraits are spirals that converge towards the equilibrium point.
+
+This equilibrium point, found with \texttt{fsolve}, is $\theta^* \approx 0.120$~rad and $\psi^* \approx 0.449$. The pendulum does not come back to the vertical position because spring 2 pulls on it. The fact that the simulation converges towards this point shows that it is a stable equilibrium. The local behaviour around an equilibrium point is studied in more detail with a linearisation in our second report.
+
+We also note that, with $\mu = 1$, mass $M$ and the pendulum have the same natural frequency when they are uncoupled. This internal resonance probably favours the strong exchange of energy observed in this case.
+
+\subsection{Comparison of the four cases}
+\label{sec:comparison}
+
+The four cases can be seen as a gradual increase of the coupling between the two masses:
+\begin{itemize}
+    \item in cases 1 and 2, spring 2 is inactive and the two masses are fully independent;
+    \item in case 3, spring 2 is active but creates no moment on the pendulum, so the masses remain independent;
+    \item in case 4, spring 2 transmits a moment to the pendulum and the two masses are fully coupled.
+\end{itemize}
+
+The main conclusion is that friction on mass $M$ alone can only stop the pendulum if the two masses are coupled. In cases 2 and 3, the pendulum keeps all its energy. In case 4, its energy is transferred to $M$ and dissipated, and the whole system converges towards a stable equilibrium point. Cases 3 and 4 also show that the strength of the coupling is controlled by the position $a$ of the attachment point, not just by the presence of spring 2.
