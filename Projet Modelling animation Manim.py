@@ -19,24 +19,24 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 30
+duréeSimulation = 15
 
 # Conditions initiales 
-theta = -1              # θ
-psi = 0.8               # ψ
+theta = 0.3              # θ
+psi = 0.65               # ψ
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
 # Choix des valeurs de paramètres adimensionnels
 gamma = 1               # γ
 mu = 1                  # µ
-xi = 1                  # ξ
+xi = 0.5                # ξ
 lambdA = 0.5            # λ
-nu = 0.5                # ν
+nu = 0                  # ν
 sigma = 0.5             # σ
 alpha = 0.5             # α
 delta = 1               # δ
-eta = 1                 # η
+eta = 0.5               # η
 pi = np.pi              # π
 
 parametres_adim = (gamma, mu, xi, lambdA, nu, sigma, alpha, delta, eta, pi)
