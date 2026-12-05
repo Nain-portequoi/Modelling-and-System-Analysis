@@ -12,23 +12,29 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 30
+duréeSimulation = 10
 
 # Conditions initiales 
-theta = -1
-psi = 0.6
+theta = 0.3
+psi = 0.8
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
+# Conditions initiales linéarisation 
+u0 = 0.3
+v0 = 0.3
+u1 = 0
+v1 = 0
+
 # Choix des valeurs de paramètres adimensionnels
-gamma = 1000000
+gamma = 1
 mu = 1
 xi = 0.5
 lambdA = 0.5
 nu = 0
 sigma = 0.5
 alpha = 0.5
-delta = 0.000001
+delta = 1
 eta = 0.5
 pi = np.pi
 
@@ -81,7 +87,7 @@ y4_sol = solution.y[3]
 
 
 
-# ---------------- ENERGIE ---------------------------------
+# ---------------- ENERGIE ----------------------------------------------------
 
 # Calcul de la norme ||r||
 
@@ -129,16 +135,47 @@ print(f"theta* = {solution_eq[0]}, psi* = {solution_eq[1]}")
 
 
 
+
+# ----------------------- Linéarisation (théta = 0 et psi = 0.5) -----------------------
+
+def systheme_2_equation_lineaire(tau, X, gamma, mu, xi, lambdA, nu, sigma, alpha, delta, eta, pi):
+
+    u0, v0, u1, v1 = X
+
+    Omega1 = 2 * pi
+    Omega2 = pi * np.sqrt(10)
+
+    a1 = (u0 + v0) / 3
+    a2 = (u0 - 2 * v0) / 3
+    b1 = (u1 + v1) / (6 * pi)
+    b2 = (u1 - 2 * v1) / (3 * pi * np.sqrt(10))
+
+    P1 = a1 * np.cos(Omega1 * tau) + b1 * np.sin(Omega1 * tau)
+    P2 = a2 * np.cos(Omega2 * tau) + b2 * np.sin(Omega2 * tau)
+
+    u_thau = 2 * P1 + P2
+    v_thau = P1 - P2
+
+    return (u_thau, v_thau)
+
+X0 = [u0,v0,u1,v1]
+
+u_lin, v_lin = systheme_2_equation_lineaire(temps, X0, *parametres_adim)
+
+theta_lin = u_lin           
+psi_lin   = 0.5 + v_lin  
+
+
+
+
 # -------------------- Plot -----------------------------------------------------------
 
 
 
-# Graphique : theta et psi en fonction de thau
+# ---------------------  Graphique : theta et psi en fonction de thau -----------------
 plt.figure(1, figsize=(7, 5))
-
 plt.plot(temps, y1_sol, label=r"$\theta(\tau)$", color="tab:blue")
 plt.plot(temps, y3_sol, label=r"$\psi(\tau)$", color="tab:orange")
-
 plt.xlabel(r"$\tau$")
 plt.ylabel("Valeurs de " + r"$\theta$" + " et " + r"$\psi$")
 plt.title(r"Évolution de $\theta$ et $\psi$ en fonction de $\tau$")
@@ -146,7 +183,8 @@ plt.legend(loc="upper left")
 plt.tight_layout()
 plt.savefig("resultats_simulation.png"); 
 
-# Graphique : énergie en fonction de thau 
+
+# -------------------- Graphique : énergie en fonction de thau -------------------------
 
 plt.figure(2, figsize=(7, 5))
 plt.plot(temps, E_totale, label="Énergie Totale", color="black")
@@ -159,7 +197,23 @@ plt.tight_layout()
 plt.savefig("resultats_energie.png")
 
 
-# Graphique : portraits de phase 
+# ---------------------  Graphique : theta_lin et psi_lin en fonction de thau -----------------
+
+plt.figure(3, figsize=(7, 5))
+plt.plot(temps, theta_lin, label=r"$\theta_{lin}(\tau)$", color="tab:blue")
+plt.plot(temps, psi_lin, label=r"$\psi_{lin}(\tau)$", color="tab:orange")
+plt.plot(temps, y1_sol, "--", label=r"$\theta_{nl}(\tau)$", color="magenta")
+plt.plot(temps, y3_sol, "--", label=r"$\psi_{nl}(\tau)$", color="tab:green")
+plt.xlabel(r"$\tau$")
+plt.ylabel("Valeurs de " + r"$\theta$" + " et " + r"$\psi$")
+plt.title(r"Comparaison linéarisé / non linéaire")
+plt.legend()
+plt.tight_layout()
+plt.savefig("resultats_equations_lineaire.png")
+
+
+
+# ---------------- Graphique : portraits de phase ------------------------------------------
 
 fig3, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
@@ -188,7 +242,6 @@ plt.savefig("portraits_de_phase.png")
 
 
 # Graphique : trajectoire dans le plan (theta, psi) 
-
 plt.figure(figsize=(7, 5))
 plt.plot(y1_sol, y3_sol, color="tab:purple", lw=0.8, label="trajectoire")
 plt.plot(y1_sol[0], y3_sol[0], "go", label="départ")
