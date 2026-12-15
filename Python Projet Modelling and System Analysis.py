@@ -31,7 +31,7 @@ gamma = 1
 mu = 1
 xi = 0.5
 lambdA = 0.5
-nu = 0.5
+nu = 0
 sigma = 0.5
 alpha = 0.5
 delta = 1
@@ -85,42 +85,28 @@ y2_sol = solution.y[1]
 y3_sol = solution.y[2]
 y4_sol = solution.y[3]
 
-#-----------------Fourrier-----------------------------------------------------
+#-----------------Fourier-----------------------------------------------------
 
-#---Fenetrage-----
-fenetrageHann = np.hanning(len(y2_sol))
-
-#---Maillage------
-nombreDePoints = 4000
-fenetrage = 30
-
-# Comparaison
-solFourier = np.fft.rfft(y2_sol * fenetrageHann)
-
-amplitude = abs(solFourier) / fenetrage
-plt.figure(figsize=(10, 5))
-plt.stem(solFourier, amplitude)
-plt.xlabel("Fréquence [Hz]", fontsize=12)
-plt.ylabel("Amplitude", fontsize=12)
-plt.title("Spectre via rfft", fontsize=16)
-plt.xlim(0, 200)
-plt.show()
-
-
+#---Maillage---------
+nombreDePoints = 400000
+fenetrage = duréeSimulation   # on couvre toute la durée simulée
 
 t_eval = np.linspace(0, fenetrage, nombreDePoints)
 dt = t_eval[1] - t_eval[0]
 
-solutionFourier = solve_ivp(
-    systeme_4_equations, 
-    [0, fenetrage],
-    U0,
-    t_eval= t_eval, 
-    args=parametres_adim, 
-    method='RK45', 
-    rtol=précision_relative, 
-    atol=précision_absolue
-)
+y1_interp = np.interp(t_eval, temps, y1_sol)
+y3_interp = np.interp(t_eval, temps, y3_sol)
+
+#---Fenetrage-----
+fenetrageHann = np.hanning(nombreDePoints)
+
+# Transformée de Fourier
+solFourier_y1 = np.fft.rfft(y1_interp * fenetrageHann)
+solFourier_y3 = np.fft.rfft(y3_interp * fenetrageHann)
+frequences = np.fft.rfftfreq(nombreDePoints, d=dt)
+
+amplitude_y1 = 2 * np.abs(solFourier_y1) / np.sum(fenetrageHann)
+amplitude_y3 = 2 * np.abs(solFourier_y3) / np.sum(fenetrageHann)
 
 
 
@@ -292,6 +278,37 @@ plt.legend()
 plt.tight_layout()
 plt.savefig("trajectoire_theta_psi.png")
 
+
+# ---------------- Graphique : Fourrier ------------------------------------------
+
+
+plt.figure(figsize=(10, 5))
+plt.stem(frequences, amplitude_y1)
+plt.xlabel("Fréquence [thau^-1]", fontsize=12)
+plt.ylabel("Amplitude de " + r"$\theta$", fontsize=12)
+plt.title("Spectre via rfft", fontsize=16)
+plt.xlim(0, 5)
+plt.legend()
+plt.tight_layout()
+plt.savefig("Fourrier_theta")
+
+
+plt.figure(figsize=(10, 5))
+plt.stem(frequences, amplitude_y3)
+plt.xlabel("Fréquence [thau^-1]", fontsize=12)
+plt.ylabel("Amplitude de " + r"$\psi$", fontsize=12)
+plt.title("Spectre via rfft", fontsize=16)
+plt.xlim(0, 5)
+plt.legend()
+plt.tight_layout()
+plt.savefig("Fourrier_psi")
+
+
+
 plt.show()   
+
+
+
+
 
 
