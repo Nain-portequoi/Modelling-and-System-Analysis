@@ -15,7 +15,7 @@ précision_absolue = 1e-8
 duréeSimulation = 30
 
 # Conditions initiales 
-theta = -1
+theta = -0.5
 psi = 0.6
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
@@ -107,6 +107,9 @@ frequences = np.fft.rfftfreq(nombreDePoints, d=dt)
 
 amplitude_y1 = 2 * np.abs(solFourier_y1) / np.sum(fenetrageHann)
 amplitude_y3 = 2 * np.abs(solFourier_y3) / np.sum(fenetrageHann)
+
+amplitude_y1[0] /= 2
+amplitude_y3[0] /= 2
 
 
 
@@ -283,25 +286,25 @@ plt.savefig("trajectoire_theta_psi.png")
 
 
 plt.figure(figsize=(10, 5))
-plt.stem(frequences, amplitude_y1)
-plt.xlabel("Fréquence [thau^-1]", fontsize=12)
-plt.ylabel("Amplitude de " + r"$\theta$", fontsize=12)
-plt.title("Spectre via rfft", fontsize=16)
+plt.stem(frequences, amplitude_y1, linefmt="tab:blue", markerfmt="o", basefmt=" ")
+plt.xlabel(r"Fréquence [$\tau^{-1}$]", fontsize=12)
+plt.ylabel(r"Amplitude de $\theta$", fontsize=12)
+plt.title(r"Spectre de $\theta$ (rfft)", fontsize=16)
 plt.xlim(0, 5)
-plt.legend()
+plt.grid(alpha=0.3)
 plt.tight_layout()
-plt.savefig("Fourrier_theta")
+plt.savefig("Fourrier_theta.png", dpi=200)
 
 
 plt.figure(figsize=(10, 5))
-plt.stem(frequences, amplitude_y3)
-plt.xlabel("Fréquence [thau^-1]", fontsize=12)
-plt.ylabel("Amplitude de " + r"$\psi$", fontsize=12)
-plt.title("Spectre via rfft", fontsize=16)
+plt.stem(frequences, amplitude_y3, linefmt="tab:orange", markerfmt="o", basefmt=" ")
+plt.xlabel(r"Fréquence [$\tau^{-1}$]", fontsize=12)
+plt.ylabel(r"Amplitude de $\psi$", fontsize=12)
+plt.title(r"Spectre de $\psi$ (rfft)", fontsize=16)
 plt.xlim(0, 5)
-plt.legend()
+plt.grid(alpha=0.3)
 plt.tight_layout()
-plt.savefig("Fourrier_psi")
+plt.savefig("Fourrier_psi.png", dpi=200)
 
 
 
