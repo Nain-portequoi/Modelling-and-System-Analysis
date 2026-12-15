@@ -12,11 +12,11 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 10
+duréeSimulation = 30
 
 # Conditions initiales 
-theta = 0.3
-psi = 0.8
+theta = -1
+psi = 0.6
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
@@ -31,7 +31,7 @@ gamma = 1
 mu = 1
 xi = 0.5
 lambdA = 0.5
-nu = 0
+nu = 0.5
 sigma = 0.5
 alpha = 0.5
 delta = 1
@@ -84,6 +84,43 @@ y1_sol = solution.y[0]
 y2_sol = solution.y[1]
 y3_sol = solution.y[2]
 y4_sol = solution.y[3]
+
+#-----------------Fourrier-----------------------------------------------------
+
+#---Fenetrage-----
+fenetrageHann = np.hanning(len(y2_sol))
+
+#---Maillage------
+nombreDePoints = 4000
+fenetrage = 30
+
+# Comparaison
+solFourier = np.fft.rfft(y2_sol * fenetrageHann)
+
+amplitude = abs(solFourier) / fenetrage
+plt.figure(figsize=(10, 5))
+plt.stem(solFourier, amplitude)
+plt.xlabel("Fréquence [Hz]", fontsize=12)
+plt.ylabel("Amplitude", fontsize=12)
+plt.title("Spectre via rfft", fontsize=16)
+plt.xlim(0, 200)
+plt.show()
+
+
+
+t_eval = np.linspace(0, fenetrage, nombreDePoints)
+dt = t_eval[1] - t_eval[0]
+
+solutionFourier = solve_ivp(
+    systeme_4_equations, 
+    [0, fenetrage],
+    U0,
+    t_eval= t_eval, 
+    args=parametres_adim, 
+    method='RK45', 
+    rtol=précision_relative, 
+    atol=précision_absolue
+)
 
 
 
@@ -164,6 +201,7 @@ u_lin, v_lin = systheme_2_equation_lineaire(temps, X0, *parametres_adim)
 
 theta_lin = u_lin           
 psi_lin   = 0.5 + v_lin  
+
 
 
 
