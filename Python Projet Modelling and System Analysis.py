@@ -12,17 +12,17 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 30
+duréeSimulation = 5
 
 # Conditions initiales 
-theta = -0.5
-psi = 0.6
+theta = -0.4
+psi = 0.7
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
 # Conditions initiales linéarisation 
-u0 = 0.3
-v0 = 0.3
+u0 = -0.4
+v0 = 0.2
 u1 = 0
 v1 = 0
 
