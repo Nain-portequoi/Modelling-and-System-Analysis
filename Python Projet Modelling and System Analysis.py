@@ -12,17 +12,17 @@ précision_relative = 1e-6
 précision_absolue = 1e-8
 
 # Durée de la simulation
-duréeSimulation = 5
+duréeSimulation = 30
 
 # Conditions initiales 
-theta = -0.4
-psi = 0.7
+theta = 1
+psi = -0.5
 vitesseDeRotation = 0
 vitesseDeVariabilitéDuRapportDeLongueur = 0
 
 # Conditions initiales linéarisation 
-u0 = -0.4
-v0 = 0.2
+u0 = 1
+v0 = -1
 u1 = 0
 v1 = 0
 
@@ -234,7 +234,8 @@ plt.plot(temps, y3_sol, "--", label=r"$\psi_{nl}(\tau)$", color="tab:green")
 plt.xlabel(r"$\tau$")
 plt.ylabel("Values of " + r"$\theta$" + " and " + r"$\psi$")
 plt.title(r"Linearized / non-linear comparison")
-plt.legend()
+plt.ylim(-0.9, 0.9)
+plt.legend(loc="lower right", ncol=2)
 plt.tight_layout()
 plt.savefig("resultats_equations_lineaire.png")
 
